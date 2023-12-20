@@ -37,6 +37,21 @@ Content-Type: application/json
 Поэтому метод контроллера должен возвращать объект явно указанного класса `T` или `ResponseEntity<T>` с явным указанием типа, 
 но не `ResponseEntity<?>`.
 
+Также можно явно описать собственный пример ответа в аннотации:
+
+```java
+@Ok(content = @Content(schema = @Schema(implementation = Something.class),
+        examples = @ExampleObject("""
+                {
+                    "some": "thing"
+                }
+                """)))
+@GetMapping(value = "/api/something", produces = MediaType.APPLICATION_JSON_VALUE)
+public ResponseEntity<?> getSomething() {
+    // тут реализация
+}
+```
+
 #### `@OkWithResource`
 
 Соответствует HTTP статусу [200](https://www.rfc-editor.org/rfc/rfc9110#status.200), с телом ответа вида `application/octet-stream`.
