@@ -12,7 +12,7 @@ import pro.nikolaev.restutils.components.ExceptionHandlingAdvice;
 @ImportAutoConfiguration(value = {ExceptionHandlingAdvice.class}) // тут мы добавляем в автоконфигурацию класс, который занимается обработкой ошибок
 @MockBean(value = {MultipartConfigElement.class}) // тут добавляем мок конфигурации, которая используется при инициализации ExceptionHandlingAdvice
 @WebMvcTest(value = {RestController.class}, useDefaultFilters = false)
-public class MeteringPointsControllerTests {
+public class RestControllerTests {
     @Autowired
     private MockMvc mvc;
 
